@@ -557,6 +557,19 @@
               current.cards.push(el);
             }
           });
+          // Har load pe section ke andar cards shuffle karo, taaki har baar wahi recipe upar na dikhe.
+          groups.forEach(function (g) {
+            var cards = g.cards;
+            for (var i = cards.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
+            }
+            var anchor = g.sub || g.heading;
+            cards.forEach(function (card) {
+              anchor.parentNode.insertBefore(card, anchor.nextSibling);
+              anchor = card;
+            });
+          });
           applySources();
           applyDiets();
           cardsReady = true;
